@@ -50,7 +50,7 @@ Windows 11 x64: распакуйте `VERA-Windows-x64.zip` и запустит�
 Debian и Ubuntu, x86-64:
 
 ```sh
-sudo apt install ./VERA_0.1.0_amd64.deb
+sudo apt install ./VERA_0.1.1_amd64.deb
 IDA_INSTALL_DIR=/путь/к/ida-pro-9.5 vera-desktop
 ```
 

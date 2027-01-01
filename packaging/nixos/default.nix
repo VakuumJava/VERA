@@ -29,7 +29,7 @@ assert lib.assertMsg (stdenv.hostPlatform.system == "x86_64-linux")
   "This VERA archive is for x86_64-linux.";
 pkgs.stdenvNoCC.mkDerivation {
   pname = if lite then "vera-lite" else "vera";
-  version = "0.1.0";
+  version = "0.1.1";
   src = ./app;
   dontUnpack = true;
   # Both executables have embedded resources. Do not strip or patch the

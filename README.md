@@ -61,7 +61,7 @@ Windows 11 x64: unpack `VERA-Windows-x64.zip` and run `VERA.exe`. There is no in
 Debian and Ubuntu, x86-64:
 
 ```sh
-sudo apt install ./VERA_0.1.0_amd64.deb
+sudo apt install ./VERA_0.1.1_amd64.deb
 IDA_INSTALL_DIR=/path/to/ida-pro-9.5 vera-desktop
 ```
 

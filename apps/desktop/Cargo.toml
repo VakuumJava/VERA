@@ -1,6 +1,6 @@
 [package]
 name = "vera-desktop"
-version = "0.1.0"
+version = "0.1.1"
 description = "VERA, a local reverse engineering workbench"
 authors = ["Vakuum"]
 license = "MIT"
