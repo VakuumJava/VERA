@@ -95,6 +95,7 @@ One run on a shared development machine, so treat the numbers as an order of mag
 ## Fixed on the way
 
 - Windows: a file could not be imported if the path to the VERA data had Cyrillic letters, for example in the user name.
+- Start with a missing last project: another project could open instead of the assembly pad.
 - PE files: HEX and patches opened by address used a wrong image base.
 - Long functions: definitions stopped after 16 passes, so late values had no source.
 - A write through a pointer counted as a write to the parameter itself.

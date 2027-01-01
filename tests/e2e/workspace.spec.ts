@@ -151,18 +151,23 @@ test("a project or file that no longer exists is forgotten", async ({
   };
   await page.goto("/");
 
+  // The answer about the file comes first, but the missing project decides.
+  await page.route("**/api/projects/000*", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    await route.continue();
+  });
   await open("0".repeat(32));
-  await expect(page.getByRole("status")).toContainText(
-    "The last project is no longer here.",
-  );
+  await expect(
+    page.getByText("The last project is no longer here."),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Assembly pad" }),
   ).toBeVisible();
 
   await open(project.id);
-  await expect(page.getByRole("status")).toContainText(
-    "The last file is no longer in this project.",
-  );
+  await expect(
+    page.getByText("The last file is no longer in this project."),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { name: project.name })).toBeVisible();
   await expect(page.getByText("Unable to complete this action")).toBeHidden();
 });

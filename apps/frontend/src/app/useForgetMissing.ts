@@ -9,8 +9,10 @@ const missing = (error: Error | null) =>
 /** The data folder can be another one than last time. What is gone is forgotten, not shown as an error. */
 export function useForgetMissing() {
   const set = useWorkspace((s) => s.set);
-  const noProject = missing(useProject().error);
-  const noBinary = missing(useBinary().error);
+  const project = useProject();
+  const noProject = missing(project.error);
+  // The file is judged only inside a project that is still here, whichever answer comes first.
+  const noBinary = missing(useBinary().error) && project.isSuccess;
   useEffect(() => {
     if (noProject)
       set({ projectId: null, notice: "The last project is no longer here." });
