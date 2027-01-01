@@ -40,6 +40,15 @@ VERA открывает файлы ELF и PE, декомпилирует их в
 
 Без IDA доступны заголовки, строки, просмотр и поиск байтов, редактор ассемблера, REIT, Crypto Lab и Solver.
 
+## Скачать
+
+В [последнем релизе](https://github.com/VakuumJava/VERA/releases/latest) лежит пакет для Debian и Ubuntu, x86-64:
+
+```sh
+sudo apt install ./VERA_0.1.0_amd64.deb
+IDA_INSTALL_DIR=/путь/к/ida-pro-9.5 vera-desktop
+```
+
 ## Сборка и запуск
 
 Понадобятся Node.js 22.12 или новее, [uv](https://docs.astral.sh/uv/), Rust и [системные пакеты Tauri](https://v2.tauri.app/start/prerequisites/).
@@ -75,6 +84,6 @@ npm run fixtures   # учебные программы в tests/fixtures/bin
 
 ## Лицензия
 
-VERA распространяется по [лицензии MIT](LICENSE). У библиотек свои условия, они собраны в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Keystone и Unicorn распространяются по GPLv2: учтите это, если будете раздавать собранные пакеты.
+VERA распространяется по [лицензии MIT](LICENSE). У библиотек свои условия, они собраны в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). В Keystone, Unicorn и PyVEX есть код под GPLv2: учтите это, если будете раздавать собранные пакеты.
 
 Made by Vakuum. Support - @vakuum_code

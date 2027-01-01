@@ -51,6 +51,15 @@ Everything runs on your computer. An imported file is never executed by the anal
 
 Without IDA you still get headers, strings, the byte view and byte search, the assembly pad, REIT, Crypto Lab and Solver.
 
+## Download
+
+The [latest release](https://github.com/VakuumJava/VERA/releases/latest) has a package for Debian and Ubuntu, x86-64:
+
+```sh
+sudo apt install ./VERA_0.1.0_amd64.deb
+IDA_INSTALL_DIR=/path/to/ida-pro-9.5 vera-desktop
+```
+
 ## Build and run
 
 You need Node.js 22.12 or newer, [uv](https://docs.astral.sh/uv/), Rust and the [Tauri system packages](https://v2.tauri.app/start/prerequisites/).
@@ -97,6 +106,6 @@ Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) ex
 
 ## License
 
-VERA is released under the [MIT license](LICENSE). It uses libraries with their own terms, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Two of them, Keystone and Unicorn, are GPLv2: keep that in mind if you distribute built packages.
+VERA is released under the [MIT license](LICENSE). It uses libraries with their own terms, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Three of them, Keystone, Unicorn and PyVEX, contain GPLv2 code: keep that in mind if you distribute built packages.
 
 Made by Vakuum. Support - @vakuum_code

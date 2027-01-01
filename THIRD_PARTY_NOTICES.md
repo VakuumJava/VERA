@@ -6,7 +6,7 @@ A full list of npm, Python and Cargo packages is in [docs/dependency-licenses.js
 
 ## If you distribute built packages
 
-The source code in this repository contains none of the libraries below. A built package does. **Keystone and Unicorn are licensed under GPLv2**, so a package that includes them has to meet the terms of that license, including access to the corresponding source code. ELK.js is under EPL-2.0 and asks for its source to stay available too.
+The source code in this repository contains none of the libraries below. A built package does. **Keystone, Unicorn and the VEX library inside PyVEX are licensed under GPLv2**, so a package that includes them has to meet the terms of that license, including access to the corresponding source code. Their sources are attached to every [release](https://github.com/VakuumJava/VERA/releases) next to the package. ELK.js is under EPL-2.0 and asks for its source to stay available too.
 
 ## Included in built packages
 
@@ -17,7 +17,8 @@ The source code in this repository contains none of the libraries below. A built
 | [Capstone](https://github.com/capstone-engine/capstone) | BSD |
 | [LIEF](https://github.com/lief-project/LIEF) | Apache-2.0 |
 | [Z3](https://github.com/Z3Prover/z3) | MIT |
-| [angr](https://github.com/angr/angr), Claripy, CLE, PyVEX | BSD-2-Clause, with components listed in the register |
+| [PyVEX](https://github.com/angr/pyvex) | BSD-2-Clause, with the VEX library from Valgrind under GPLv2 |
+| [angr](https://github.com/angr/angr), Claripy, CLE | BSD-2-Clause, with components listed in the register |
 | [PyCryptodome](https://github.com/Legrandin/pycryptodome) | BSD-2-Clause, Unlicense and MIT parts |
 | [FastAPI](https://github.com/fastapi/fastapi), Uvicorn, Pydantic, HTTPX | MIT and BSD |
 | [PyInstaller](https://github.com/pyinstaller/pyinstaller) bootloader | GPL with an exception for packaged programs |
