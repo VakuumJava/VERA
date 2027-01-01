@@ -71,7 +71,7 @@ Updated 2027-01-01. "Tested" means there is an automated test or a recorded chec
 | Check | Result |
 |---|---|
 | Backend tests | 474 passed, 26 of them with real IDA, GDB, Unicorn and angr |
-| Interface tests | 121 passed |
+| Interface tests | 122 passed |
 | Browser scenarios in Chromium | 51 passed |
 | Desktop tests in Rust | 4 passed |
 | Backend tests on Windows with the packaged Python | 425 passed, 23 skipped: they need the Solver sandbox, Nix, IDA, GCC or Rust |
@@ -95,6 +95,7 @@ One run on a shared development machine, so treat the numbers as an order of mag
 ## Fixed on the way
 
 - Windows: a file could not be imported if the path to the VERA data had Cyrillic letters, for example in the user name.
+- The desktop window could not be closed if Solver had been opened and the page was then reloaded with F5.
 - Start with a missing last project: another project could open instead of the assembly pad.
 - PE files: HEX and patches opened by address used a wrong image base.
 - Long functions: definitions stopped after 16 passes, so late values had no source.

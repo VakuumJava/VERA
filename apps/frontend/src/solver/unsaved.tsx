@@ -1,8 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { FileCode2 } from "lucide-react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { isTauri } from "@tauri-apps/api/core";
 import { Modal } from "../ui/Common";
+import { askBeforeClosing } from "../lib/closing";
 import { notifyError } from "../lib/notice";
 import type { Document } from "./runner";
 
@@ -86,44 +87,15 @@ export function CloseTabDialog({
 
 /** Asks before unsaved tabs are lost: `ask` in the desktop app, where VERA can
  *  show its own dialog, and the browser's question everywhere else. */
-export function useCloseWarning(
-  unsaved: boolean,
-  ask: () => void,
-  failed: (message: string) => void,
-) {
-  const latest = useRef(unsaved);
-  latest.current = unsaved;
+export function useCloseWarning(unsaved: boolean, ask: () => void) {
   useEffect(() => {
-    if (!isTauri()) return;
-    let disposed = false;
-    let stop: (() => void) | undefined;
-    void getCurrentWindow()
-      .onCloseRequested((e) => {
-        if (!latest.current) return;
-        e.preventDefault();
-        ask();
-      })
-      .then((unlisten) => {
-        if (disposed) unlisten();
-        else stop = unlisten;
-      })
-      .catch(() =>
-        failed(
-          "Close warnings are unavailable. Save any edits before quitting.",
-        ),
-      );
-    return () => {
-      disposed = true;
-      stop?.();
-    };
-  }, []);
-  useEffect(() => {
-    if (isTauri() || !unsaved) return;
+    if (!unsaved) return;
+    if (isTauri()) return askBeforeClosing(ask);
     const protect = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = true;
     };
     window.addEventListener("beforeunload", protect);
     return () => window.removeEventListener("beforeunload", protect);
-  }, [unsaved]);
+  }, [unsaved, ask]);
 }

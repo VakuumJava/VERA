@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -88,7 +89,8 @@ export default function Solver({ active }: { active: boolean }) {
   });
   const { files, file, add, update } = documents;
   const edited = files.filter((f) => f.dirty);
-  useCloseWarning(edited.length > 0, () => setDialog("quit"), setFileError);
+  const askToQuit = useCallback(() => setDialog("quit"), []);
+  useCloseWarning(edited.length > 0, askToQuit);
 
   const runner = useRunner();
   const log = runner.logs[file.id];
