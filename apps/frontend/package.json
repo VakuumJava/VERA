@@ -1,0 +1,41 @@
+{
+  "name": "@vera/frontend",
+  "version": "0.1.0",
+  "description": "Interface of VERA",
+  "author": "Vakuum",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "4.7.0",
+    "@radix-ui/react-dialog": "1.1.6",
+    "@radix-ui/react-tooltip": "1.2.0",
+    "@tanstack/react-query": "5.80.7",
+    "@tanstack/react-virtual": "3.13.10",
+    "@tauri-apps/api": "2.5.0",
+    "@xyflow/react": "12.6.0",
+    "elkjs": "0.10.0",
+    "flexlayout-react": "0.8.17",
+    "lucide-react": "0.511.0",
+    "monaco-editor": "0.52.2",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "three": "0.188.0",
+    "zustand": "5.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.29",
+    "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.6",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-react": "5.0.0",
+    "typescript": "5.8.3",
+    "vite": "7.3.8",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,957 @@
+.solver-page {
+  --line: #2b3443;
+  --head: #181e29;
+  --muted-light: #aab6ca;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 18px 10px;
+  padding: clamp(16px, 2.4cqw, 38px) clamp(14px, 2.6cqw, 42px) 14px;
+  background:
+    radial-gradient(ellipse at 15% -32%, #16233766, transparent 58%), var(--ink);
+}
+.solver-page .solver-actions .solver-run,
+.solver-stop,
+.solver-build {
+  margin-left: 6px;
+  min-width: 109px;
+  border-radius: 8px;
+  font-weight: 630;
+  padding-inline: 14px;
+}
+.solver-page .icon-button {
+  color: var(--steel);
+  min-height: 26px;
+}
+.solver-page .icon-button:hover:not(:disabled),
+.solver-page .icon-button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-ground);
+  border-color: transparent;
+}
+.solver-page button svg,
+.solver-page label svg {
+  flex-shrink: 0;
+}
+.solver-page .solver-docs {
+  padding: 0 12px 0 0;
+  gap: 4px;
+}
+@container solver (max-width:960px) {
+  .solver-page {
+    padding: 15px 14px 8px;
+    gap: 12px 8px;
+  }
+  .solver-page .solver-actions .solver-run,
+  .solver-stop,
+  .solver-build {
+    min-width: 76px;
+    margin-left: 3px;
+  }
+}
+@container solver (max-width:735px) {
+  .solver-page .solver-actions .solver-run,
+  .solver-stop,
+  .solver-build {
+    min-width: 65px;
+    padding-inline: 8px;
+  }
+}
+@container solver (max-height:540px) {
+  .solver-page {
+    padding: 7px 10px 4px;
+    gap: 7px 4px;
+  }
+}
+@media (max-width: 650px) {
+  .solver-page {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 4px;
+    padding: 11px 10px 17px;
+    align-content: flex-start;
+    overflow: auto;
+  }
+}
+@media (max-width: 365px) {
+  .solver-page {
+    padding-inline: 6px;
+  }
+  .solver-page .solver-actions .solver-run,
+  .solver-stop,
+  .solver-build {
+    min-width: 57px;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+}
+.solver-shell:not([hidden]) {
+  display: contents;
+}
+.solver-heading,
+.solver-heading h1,
+.solver-heading nav,
+.solver-actions,
+.solver-picker,
+.solver-pane-head,
+.solver-docs,
+.solver-tabs,
+.solver-tab,
+.solver-editor-status,
+.solver-environment,
+.solver-job-status,
+.solver-byte-strip,
+.solver-key-field,
+.solver-key-field label,
+.solver-error,
+.solver-find,
+.reit-file,
+.reit-steps-title,
+.reit-open,
+.reit-answer,
+.reit-answer > div:first-child > span,
+.reit-built,
+.reit-pending {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.solver-heading {
+  gap: clamp(14px, 2cqw, 32px);
+}
+.solver-heading h1 {
+  font-size: clamp(23px, 2.3cqw, 32px);
+  font-weight: 630;
+  gap: 12px;
+  letter-spacing: -0.045em;
+}
+.solver-heading h1 svg {
+  color: var(--accent);
+  height: 26px;
+  width: 26px;
+  stroke-width: 1.7;
+}
+.solver-heading nav {
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 10px;
+  gap: 2px;
+}
+.solver-heading nav button,
+.reit-mode button,
+.reit-plan-head button:not(.icon-button) {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--secondary);
+  font-weight: 530;
+  padding: 4px 13px;
+  font-size: 12.5px;
+  border-radius: 6px;
+  gap: 7px;
+}
+.solver-heading nav button:hover,
+.reit-mode button:hover,
+.reit-plan-head button:hover {
+  background: var(--raised);
+  color: white;
+}
+.solver-heading nav button[aria-pressed="true"],
+.reit-mode button[aria-pressed="true"],
+.reit-plan-head button[aria-pressed="true"] {
+  color: var(--accent-text);
+  background: #263753;
+  border-color: var(--accent-line);
+}
+.solver-heading nav button:nth-child(2)[aria-pressed="true"] {
+  background: #193933;
+  color: var(--sea-text);
+  border-color: var(--sea-line);
+}
+@container solver (max-width:960px) {
+  .solver-heading h1 {
+    font-size: 24px;
+  }
+  .solver-heading h1 svg,
+  .solver-run kbd {
+    display: none;
+  }
+}
+@container solver (max-width:735px) {
+  .solver-heading h1 {
+    display: none;
+  }
+}
+@container solver (max-height:540px) {
+  .solver-heading nav {
+    padding: 2px;
+  }
+  .solver-heading nav button {
+    min-height: 26px;
+    padding-block: 2px;
+  }
+}
+@media (max-width: 650px) {
+  .solver-heading nav button svg {
+    display: none;
+  }
+}
+.solver-actions {
+  justify-content: flex-end;
+  gap: 7px;
+}
+.solver-actions > button,
+.solver-picker {
+  height: 35px;
+  font-weight: 520;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.solver-actions .icon-button {
+  width: 34px;
+}
+.solver-actions .solver-help,
+.solver-picker {
+  font-size: 12.5px;
+  padding: 4px 12px;
+  gap: 8px;
+  color: var(--text-cool);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+@container solver (max-width:960px) {
+  .solver-heading nav button,
+  .solver-actions .solver-help {
+    padding-inline: 10px;
+  }
+}
+@container solver (max-width:735px) {
+  .solver-heading nav button {
+    font-size: 12px;
+    padding-inline: 7px;
+    gap: 5px;
+  }
+}
+@media (max-width: 650px) {
+  .solver-heading nav button {
+    min-height: 27px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .solver-heading nav button {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+}
+.solver-actions .solver-help:hover,
+.solver-picker:hover {
+  color: var(--text);
+  background: var(--elevated);
+  border-color: var(--accent-line);
+}
+@container solver (max-width:960px) {
+  .solver-actions {
+    gap: 4px;
+  }
+}
+@container solver (max-width:735px) {
+  .solver-actions .solver-help {
+    width: 32px;
+    padding: 4px;
+  }
+  .solver-actions,
+  .solver-heading nav {
+    gap: 2px;
+  }
+  .solver-actions .icon-button {
+    width: 30px;
+  }
+}
+@container solver (max-height:540px) {
+  .solver-actions > button,
+  .solver-actions .solver-picker {
+    height: 30px;
+  }
+}
+@media (max-width: 650px) {
+  .solver-page .solver-actions > button,
+  .solver-actions .solver-picker {
+    height: 32px;
+  }
+  .solver-actions {
+    margin-left: auto;
+    flex: 1;
+  }
+  .solver-actions .solver-help {
+    padding: 3px;
+    width: 29px;
+  }
+  .solver-actions .icon-button {
+    width: 28px;
+  }
+  .solver-actions .solver-picker {
+    font-size: 11.5px;
+    padding: 3px 7px;
+    gap: 3px;
+  }
+}
+@media (max-width: 365px) {
+  .solver-actions {
+    gap: 0;
+  }
+}
+.solver-picker {
+  position: relative;
+  cursor: pointer;
+}
+.solver-picker select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.solver-picker:focus-within {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.solver-picker.solver-lang {
+  background: var(--paper);
+  padding-inline: 11px;
+  height: 29px;
+  font-size: 12px;
+}
+.solver-picker i[data-ready="true"] {
+  background: var(--sea);
+  box-shadow: 0 0 6px #60d6bb3b;
+}
+.solver-picker i[data-ready="false"] {
+  background: var(--error);
+}
+@container solver (max-width:960px) {
+  .solver-picker.solver-lang {
+    padding-inline: 7px;
+    font-size: 11px;
+    gap: 6px;
+  }
+}
+.solver-run kbd {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  font-size: 11px;
+  padding: 1px;
+  color: inherit;
+  opacity: 0.79;
+}
+.solver-stop,
+.solver-stop:hover {
+  background: var(--ruby-ground);
+  color: var(--ruby-text);
+  border-color: var(--ruby-line);
+}
+.solver-stop:hover {
+  background: #632539;
+}
+@media (max-width: 365px) {
+  .solver-stop svg,
+  .solver-build svg {
+    display: none;
+  }
+}
+.solver-split {
+  grid-column: 1/-1;
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  animation: enter-view 0.23s var(--ease);
+}
+@media (max-width: 650px) {
+  .solver-split {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 100%;
+    gap: 9px;
+  }
+}
+.editor-split {
+  grid-template-columns: clamp(290px, var(--split), 100% - 335px) 14px minmax(
+      0,
+      1fr
+    );
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+@container solver (max-width:735px) {
+  .editor-split {
+    grid-template-columns: minmax(0, 1.12fr) 9px minmax(0, 1fr);
+  }
+}
+.solver-left,
+.solver-right {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: 0 8px 24px #00000013;
+}
+@media (max-width: 650px) {
+  .solver-left,
+  .solver-right {
+    border-radius: 10px;
+  }
+}
+.solver-pane-head {
+  height: 47px;
+  flex-shrink: 0;
+  gap: 9px;
+  padding: 0 14px 0 17px;
+  background: var(--head);
+  border-bottom: 1px solid var(--line);
+}
+.solver-pane-head > svg {
+  color: #8ea9d9;
+}
+.solver-pane-head h2 {
+  font-size: 13px;
+  font-weight: 580;
+}
+.solver-pane-head > small,
+.solver-pane-head > code,
+.solver-job-status small,
+.solver-job-status span {
+  color: var(--muted);
+  font-size: 11px;
+}
+@container solver (max-width:960px) {
+  .solver-pane-head {
+    height: 42px;
+    padding-inline: 12px;
+    gap: 6px;
+  }
+}
+.solver-tabs {
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 1;
+}
+.solver-tabs::-webkit-scrollbar {
+  display: none;
+}
+@container tabs (max-width:440px) {
+  .solver-tabs {
+    overflow: hidden;
+  }
+}
+.solver-tab {
+  flex-shrink: 0;
+  height: 100%;
+  padding: 0 5px 0 13px;
+  gap: 3px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.solver-tab.chosen {
+  background: var(--paper);
+}
+.solver-tab.chosen:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  animation: solver-line 0.24s var(--ease);
+}
+.solver-tab > button:first-child {
+  height: 100%;
+  background: transparent;
+  border: none;
+  min-width: 0;
+  color: var(--secondary);
+  font: 12.5px var(--font-mono);
+  padding: 0;
+}
+.solver-tab > button:first-child span {
+  max-width: 186px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.solver-tab > button:first-child:hover,
+.solver-tab.chosen > button:first-child {
+  color: var(--text);
+}
+.solver-tab > button:first-child svg {
+  color: #8a9ab5;
+}
+.solver-tab.chosen > button:first-child svg {
+  color: var(--accent);
+}
+.solver-tab > button i,
+.solver-picker i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warning);
+}
+.solver-picker i {
+  background: #687589;
+}
+.solver-tab > .icon-button {
+  width: 23px;
+  min-height: 22px;
+  color: var(--faint);
+}
+@container solver (max-width:960px) {
+  .solver-tab > button:first-child span {
+    max-width: 114px;
+  }
+  .solver-tab {
+    padding-left: 9px;
+  }
+}
+@container solver (max-width:735px) {
+  .solver-tab > button:first-child span {
+    max-width: 88px;
+  }
+}
+@media (max-width: 650px) {
+  .solver-tab > button:first-child span {
+    max-width: 115px;
+  }
+}
+@container tabs (max-width:440px) {
+  .solver-tab:not(.chosen) {
+    display: none;
+  }
+  .solver-tab.chosen {
+    flex-shrink: 1;
+    padding-left: 5px;
+  }
+  .solver-tab.chosen button:first-child {
+    gap: 4px;
+  }
+  .solver-tab.chosen > button:first-child span {
+    max-width: none;
+  }
+  .solver-tab.chosen > button:first-child {
+    font-size: 11.5px;
+  }
+}
+.solver-source-box,
+.solver-input,
+.solver-terminal {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+}
+.solver-source-box > textarea,
+.solver-input > textarea {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  border: none;
+  resize: none;
+  outline: none;
+  font: var(--code-size) / 1.72 var(--font-mono);
+  padding: 15px 18px;
+  background: transparent;
+  border-radius: 0;
+}
+@media (max-width: 650px) {
+  .solver-source-box > textarea {
+    padding: 10px 13px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+.solver-monaco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.solver-input > textarea:focus,
+.solver-source-box > textarea:focus {
+  box-shadow: inset 0 0 0 1px #729cf766;
+  background: var(--paper);
+}
+.solver-input > textarea::placeholder,
+.reit-parameters textarea::placeholder {
+  color: var(--faint);
+  font-size: 13px;
+}
+.solver-editor-status,
+.solver-environment {
+  height: 37px;
+  flex-shrink: 0;
+  gap: 5px;
+  padding-inline: 15px 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.solver-editor-status {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+.solver-editor-status code {
+  font-size: 11px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+@container solver (max-width:960px) {
+  .solver-editor-status {
+    padding-inline: 10px 6px;
+    gap: 1px;
+  }
+}
+@container solver (max-height:540px) {
+  .solver-editor-status,
+  .solver-environment {
+    height: 29px;
+  }
+}
+@media (max-width: 650px) {
+  .solver-editor-status {
+    height: 33px;
+  }
+}
+.solver-hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.solver-hint b {
+  font-weight: 550;
+  color: var(--text-cool);
+}
+@container solver (max-width:960px) {
+  .solver-hint {
+    font-size: 10.5px;
+  }
+  .solver-hint + span {
+    flex: 1 0 4px;
+  }
+}
+.solver-transfer {
+  font-size: 11.5px;
+  color: var(--sea);
+  background: #15302d;
+  border: 1px solid var(--sea-line);
+  gap: 6px;
+  min-height: 25px;
+}
+.solver-environment {
+  grid-column: 1/-1;
+  gap: 9px;
+  padding: 7px 4px 0 0;
+}
+.solver-environment span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.solver-environment span:last-child {
+  flex-shrink: 0;
+  border-left: 1px solid var(--border);
+  padding-left: 10px;
+}
+.solver-environment > svg {
+  color: var(--sea);
+  flex-shrink: 0;
+}
+@container solver (max-width:735px) {
+  .solver-environment span:last-child {
+    display: none;
+  }
+}
+@container solver (max-height:540px) {
+  .solver-environment {
+    padding-top: 3px;
+  }
+}
+@media (max-width: 650px) {
+  .solver-environment {
+    padding-top: 0;
+    height: 32px;
+    font-size: 10px;
+    gap: 5px;
+  }
+}
+.solver-error {
+  padding: 9px 12px;
+  color: var(--ruby-text);
+  gap: 9px;
+  border-bottom: 1px solid var(--ruby-ground);
+  background: #291922;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  max-height: 33%;
+  overflow: auto;
+}
+.solver-error > svg {
+  flex-shrink: 0;
+}
+.solver-error > button {
+  margin-left: auto;
+  font-size: 12px;
+}
+.solver-grip {
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  touch-action: none;
+  border-radius: 10px;
+}
+.solver-grip:after {
+  content: "";
+  width: 3px;
+  height: 38px;
+  background: #3b4557;
+  border-radius: 10px;
+  transition:
+    background 0.15s,
+    height 0.2s;
+}
+.solver-grip:is(:hover, :active, :focus-visible):after {
+  background: var(--accent);
+  height: 74px;
+}
+.solver-grip:focus-visible {
+  outline: 1px solid var(--accent);
+}
+@container solver (max-width:735px) {
+  .solver-grip {
+    pointer-events: none;
+    opacity: 0;
+  }
+}
+@media (max-width: 650px) {
+  .solver-grip {
+    display: none;
+  }
+}
+.solver-terminal .solver-pane-head {
+  height: 43px;
+}
+@container solver (max-height:540px) {
+  .solver-pane-head,
+  .solver-terminal .solver-pane-head {
+    height: 36px;
+  }
+}
+@media (max-width: 650px) {
+  .solver-pane-head,
+  .solver-terminal .solver-pane-head {
+    height: 39px;
+  }
+  .solver-terminal .solver-pane-head {
+    gap: 4px;
+  }
+}
+@container output (max-width:355px) {
+  .solver-terminal > .solver-pane-head {
+    padding-inline: 9px;
+    gap: 4px;
+  }
+  .solver-terminal > .solver-pane-head .icon-button {
+    width: 26px;
+  }
+}
+@container output (max-width:265px) {
+  .solver-terminal > .solver-pane-head > svg {
+    display: none;
+  }
+  .solver-terminal > .solver-pane-head .icon-button {
+    width: 24px;
+  }
+  .solver-terminal > .solver-pane-head {
+    gap: 2px;
+  }
+}
+.solver-stream pre,
+.reit-code {
+  font-size: var(--code-size);
+  line-height: 1.7;
+  tab-size: 4;
+  user-select: text;
+}
+.solver-find {
+  gap: 5px;
+  padding: 7px;
+  border-bottom: 1px solid var(--line);
+}
+.solver-find input {
+  flex: 1;
+  min-width: 0;
+}
+.solver-library,
+.reit-guide {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.solver-library h3,
+.reit-guide h3 {
+  font-size: 13.5px;
+  margin-top: 7px;
+}
+.solver-library button {
+  justify-content: space-between;
+  text-align: left;
+  font-size: 12px;
+  min-height: 35px;
+  padding: 6px 10px;
+}
+.solver-library button span {
+  margin-left: auto;
+  color: var(--secondary);
+  text-align: right;
+}
+.solver-library svg {
+  color: var(--accent);
+}
+.solver-library code,
+.reit-guide code {
+  color: var(--accent-text);
+  overflow-wrap: anywhere;
+}
+.solver-library p,
+.reit-guide p,
+.reit-guide pre {
+  font-size: 12.5px;
+  color: var(--text-cool);
+}
+.solver-library p {
+  margin-top: 8px;
+}
+.solver-docs {
+  container: tabs / inline-size;
+}
+@container solver (max-width:960px) {
+  .solver-docs.solver-pane-head {
+    padding-right: 7px;
+    gap: 2px;
+  }
+}
+@container tabs (max-width:440px) {
+  .solver-docs .solver-lang {
+    gap: 5px;
+    padding-inline: 6px;
+  }
+}
+@container solver (max-width:735px) {
+  .solver-help span,
+  .solver-editor-status .solver-hint {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .editor-left {
+    height: clamp(235px, 43cqh, 385px);
+    flex-shrink: 0;
+  }
+  .solver-right {
+    min-height: 330px;
+    flex-shrink: 0;
+  }
+  .editor-right {
+    height: clamp(380px, 53cqh, 550px);
+  }
+  .reit-left .solver-source-box {
+    flex: none;
+    height: clamp(134px, 22cqh, 205px);
+  }
+}
+.solver-tab-list {
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  flex-shrink: 0;
+  color: var(--muted-light);
+  position: relative;
+  min-width: 24px;
+  height: 32px;
+}
+.solver-tab-list select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.solver-tab-list:is(:hover, :focus-within) {
+  color: var(--accent);
+  background: var(--accent-ground);
+  border-radius: 6px;
+}
+@container tabs (max-width:440px) {
+  .solver-tab-list + .solver-tabs .solver-tab > button:first-child svg {
+    display: none;
+  }
+}
+.solver-unsaved {
+  display: grid;
+  gap: 6px;
+  max-height: 38vh;
+  overflow: auto;
+  margin-block: 16px;
+}
+.solver-unsaved button {
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px;
+}
+.solver-unsaved button code {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.solver-unsaved button span {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 12px;
+}
+.reit-parameters label small,
+.index-map {
+  overflow-wrap: anywhere;
+}
+.index-load,
+.index-swap {
+  border-radius: 6px;
+  border-color: #34475e;
+  background: var(--accent-deep);
+  color: var(--accent-text);
+  font-size: 12px;
+  gap: 6px;
+}
+.index-map svg,
+.index-load svg {
+  flex-shrink: 0;
+}
+@keyframes solver-line {
+  from {
+    transform: scaleX(0.4);
+    opacity: 0;
+  }
+}

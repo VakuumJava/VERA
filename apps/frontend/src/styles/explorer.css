@@ -1,0 +1,220 @@
+.explorer-file {
+  display: flex;
+  align-items: center;
+  padding: 15px 15px 3px;
+  gap: 9px;
+}
+.explorer-file strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 580;
+}
+.explorer-file > svg:first-child {
+  color: var(--accent);
+}
+.explorer-meta {
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  padding: 1px 12px 14px 41px;
+  align-items: center;
+}
+.explorer-meta .status {
+  font-size: 11px;
+}
+.explorer-categories {
+  display: flex;
+  border-top: 1px solid var(--subtle-border);
+  border-bottom: 1px solid var(--subtle-border);
+  padding: 5px 10px;
+  gap: 3px;
+  background: var(--panel);
+}
+.explorer-categories button {
+  flex: 1;
+  min-width: 25px;
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  height: 30px;
+  position: relative;
+}
+.explorer-categories [aria-selected="true"] {
+  border-bottom-color: var(--accent);
+}
+.explorer-categories button:hover {
+  color: var(--accent-text);
+  background: #ffffff0a;
+}
+.explorer-categories button[aria-selected="true"] {
+  background: var(--accent-ground);
+  color: var(--accent-soft);
+}
+.explorer-categories button i {
+  position: absolute;
+  top: 6px;
+  right: calc(50% - 11px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.virtual-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin-inline: 6px;
+  padding-block: 2px;
+}
+.entity-row {
+  justify-content: flex-start;
+  background: transparent;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 0 9px;
+  gap: 10px;
+  transition:
+    background-color 0.14s,
+    border-color 0.14s;
+}
+.entity-row .entity-label {
+  gap: 3px;
+}
+.entity-row .entity-label > span {
+  font-size: 12.8px;
+  font-weight: 500;
+}
+.entity-row .entity-symbol {
+  flex: 0 0 21px;
+  font-size: 16px;
+  border-radius: 5px;
+  color: #91acdb;
+  background: var(--raised);
+  line-height: 24px;
+  text-align: center;
+}
+.entity-row.selected {
+  border-color: var(--accent-line);
+  background: linear-gradient(100deg, #263a5c, var(--selected)) !important;
+}
+.entity-row.selected .entity-symbol {
+  background: #91b8ff1c;
+  color: var(--accent-soft);
+}
+.entity-row.selected .entity-label > span {
+  font-weight: 610;
+}
+.entity-row.selected small {
+  color: var(--secondary);
+}
+.entity-row[data-mark] .entity-symbol {
+  background: color-mix(in srgb, var(--mark) 22%, var(--panel));
+  color: var(--mark);
+}
+.entity-symbol {
+  font-family: var(--font-mono);
+  width: 12px;
+}
+.entity-label {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.entity-label > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.entity-label small {
+  font-family: var(--font-mono);
+}
+.entity-label small,
+.entity-row > small {
+  color: var(--muted);
+  font-size: 10.8px;
+}
+.explorer .pane-heading {
+  gap: 6px;
+  padding: 6px 10px;
+}
+.explorer .pane-heading .count {
+  white-space: nowrap;
+}
+.explorer .function-order {
+  display: flex;
+  position: relative;
+  align-items: center;
+  margin-left: auto;
+  min-width: 30px;
+}
+@media (max-width: 1150px) {
+  .explorer .entity-row {
+    padding-inline: 5px;
+    gap: 7px;
+  }
+}
+.function-order svg {
+  position: absolute;
+  left: 5px;
+  pointer-events: none;
+}
+.function-order select {
+  appearance: none;
+  color: var(--secondary);
+  font: 12px var(--font-body);
+  background: transparent;
+  border-color: transparent;
+  padding: 3px 4px 3px 23px;
+  min-height: 30px;
+  text-overflow: ellipsis;
+}
+.function-order select:hover {
+  border-color: var(--border);
+  background: var(--elevated);
+}
+.function-order option {
+  background: var(--panel);
+}
+:is(.menu-colors, .mark-picker, .mark-filter) button[data-mark]:hover:before {
+  inset: 4px;
+}
+:is(.menu-colors, .mark-picker, .mark-filter)
+  button[data-mark]:is([aria-checked="true"], [aria-pressed="true"]) {
+  box-shadow: inset 0 0 0 2px var(--mark);
+}
+.mark-filter {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 10px 7px;
+}
+.mark-filter .text-link {
+  margin-left: auto;
+  font-size: 11.5px;
+}
+.entity-flag {
+  flex: none;
+  color: var(--muted);
+}
+.explorer-actions {
+  display: flex;
+  gap: 6px;
+  padding: 0 10px 9px;
+}
+.explorer-actions button:not(.icon-button) {
+  flex: 1;
+  padding-inline: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}

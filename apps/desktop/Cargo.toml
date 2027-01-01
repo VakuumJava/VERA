@@ -1,0 +1,33 @@
+[package]
+name = "vera-desktop"
+version = "0.1.0"
+description = "VERA, a local reverse engineering workbench"
+authors = ["Vakuum"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77.2"
+
+[build-dependencies]
+tauri-build = { version = "=2.2.0", features = [] }
+
+[dependencies]
+tauri = { version = "=2.5.1", features = [] }
+serde = { version = "=1.0.219", features = ["derive"] }
+rand = "=0.8.5"
+base64 = "=0.22.1"
+rfd = { version = "=0.15.3", default-features = false, features = ["gtk3"] }
+
+# Keep Tauri's internal API family coherent; newer semver-compatible internals changed signatures.
+tauri-macros = "=2.2.0"
+tauri-runtime = "=2.6.0"
+tauri-runtime-wry = "=2.6.0"
+tauri-utils = "=2.4.0"
+tauri-codegen = "=2.2.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+glib = "=0.18.5"
+gtk = "=0.18.2"
+libc = "=0.2.191"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

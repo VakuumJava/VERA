@@ -1,0 +1,6 @@
+{
+  "identifier": "main-window",
+  "description": "The main window can finish a confirmed close request. No shell or general filesystem access.",
+  "windows": ["main"],
+  "permissions": ["core:default", "core:window:allow-destroy"]
+}

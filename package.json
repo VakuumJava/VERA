@@ -1,0 +1,31 @@
+{
+  "name": "vera",
+  "version": "0.1.0",
+  "description": "Local reverse engineering workbench",
+  "author": "Vakuum",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:ui": "npm run dev -w apps/frontend",
+    "build": "npm run build -w apps/frontend",
+    "test": "npm run test -w apps/frontend",
+    "test:e2e": "playwright test",
+    "format": "prettier --write apps/frontend scripts tests/e2e .github",
+    "format:check": "prettier --check apps/frontend scripts tests/e2e .github",
+    "desktop": "node scripts/desktop.mjs dev",
+    "fixtures": "python3 scripts/build_fixtures.py",
+    "desktop:build": "node scripts/build_desktop.mjs",
+    "backend:build": "uv run python scripts/build_backend.py",
+    "start": "node scripts/desktop.mjs dev"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@tauri-apps/cli": "2.5.0",
+    "prettier": "3.5.3"
+  }
+}

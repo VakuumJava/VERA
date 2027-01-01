@@ -1,0 +1,118 @@
+/* The dark palette and the measures every screen shares.
+   Blue is for code and actions, mint for the selected value and where it comes
+   from, ruby for the place the reader is at, amber for a warning. */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, from the back to the front */
+  --ink: #0c0f15;
+  --field: #0e1219;
+  --bg: #101318;
+  --rail: #11141b;
+  --paper: #11151d;
+  --panel: #171c25;
+  --raised: #1c2330;
+  --elevated: #222a37;
+  --subtle-border: #262e3b;
+  --border: #303946;
+  --line: #566681;
+
+  /* Text, from the brightest to the quietest */
+  --text-bright: #f1f5ff;
+  --text: #e7ebf3;
+  --text-cool: #b8c9e4;
+  --secondary: #b0bbce;
+  --steel: #99b5c9;
+  --muted: #98a4b8;
+  --faint: #7d8ca6;
+
+  /* Code and actions */
+  --accent: #85adff;
+  --accent-soft: #a6c6ff;
+  --accent-text: #c5dafa;
+  --accent-edge: #516794;
+  --accent-line: #3b5070;
+  --accent-ground: #26344a;
+  --accent-deep: #19263d;
+  --on-accent-deep: #0b1b37;
+  --selected: #1d2c42;
+  --sky: #82cbef;
+  --type: #91c6db;
+
+  /* The selected value and its source */
+  --sea: #81e3d3;
+  --sea-text: #b0f6e7;
+  --sea-edge: #41756b;
+  --sea-line: #31524e;
+  --sea-fill: #233e39;
+  --sea-ground: #162a2d;
+
+  /* The reader's place, results and warnings */
+  --ruby: #fc5166;
+  --ruby-text: #ffb4bf;
+  --ruby-line: #9b5060;
+  --ruby-ground: #532432;
+  --success: #8cd9b3;
+  --warning: #d7a65c;
+  --amber: #f2c282;
+  --amber-ground: #2c2320;
+  --error: #de7373;
+
+  /* The two sides of a branch, and callers */
+  --taken: #79d8a4;
+  --not-taken: #e8a35f;
+  --caller: #c59bff;
+  --graph-edge: #647892;
+
+  /* Coral marks changed bytes everywhere, so a patched byte in HEX, a new
+     instruction in assembly and a tick on the map read as one thing. */
+  --edited: #ff9aa6;
+  --edited-ground: #3a2029;
+  --mark-red: #ff7f8d;
+  --mark-amber: #f0b45b;
+  --mark-green: #83d08f;
+  --mark-blue: #7fb2ff;
+  --mark-violet: #c49bff;
+
+  --radius: 7px;
+  --row: 32px;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  /* Changed in the display settings. */
+  --code-size: 15px;
+  --reader-font: var(--code-size) / 1.9 var(--font-mono);
+  --ease: cubic-bezier(0.2, 0.75, 0.24, 1);
+  --panel-enter: 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@media (max-width: 650px) {
+  :root {
+    --row: 36px;
+  }
+}
+[data-mark="red"] {
+  --mark: var(--mark-red);
+}
+[data-mark="amber"] {
+  --mark: var(--mark-amber);
+}
+[data-mark="green"] {
+  --mark: var(--mark-green);
+}
+[data-mark="blue"] {
+  --mark: var(--mark-blue);
+}
+[data-mark="violet"] {
+  --mark: var(--mark-violet);
+}

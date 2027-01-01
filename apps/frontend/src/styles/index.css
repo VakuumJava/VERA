@@ -1,0 +1,40 @@
+/* Shared rules first, then one file per area of the interface. The Solver
+   loads its own four files together with its code. */
+@import "./reset.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./shared.css";
+
+@import "./shell.css";
+@import "./titlebar.css";
+@import "./rail.css";
+@import "./jobs.css";
+@import "./workspace.css";
+@import "./projects.css";
+
+@import "./explorer.css";
+@import "./navigator.css";
+@import "./overview.css";
+@import "./inspector.css";
+@import "./values.css";
+@import "./arguments.css";
+@import "./calculator.css";
+
+@import "./code.css";
+@import "./reader.css";
+@import "./pcode.css";
+@import "./hex.css";
+@import "./graph.css";
+@import "./space.css";
+@import "./edits.css";
+@import "./menus.css";
+@import "./palette.css";
+
+@import "./pad.css";
+@import "./crypto.css";
+@import "./analysis.css";
+@import "./assistant.css";
+@import "./review.css";
+@import "./compare.css";
+@import "./debugger.css";
+@import "./engines.css";

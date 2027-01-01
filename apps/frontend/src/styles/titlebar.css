@@ -1,0 +1,403 @@
+.titlebar {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  height: 62px;
+  background: var(--rail);
+  padding: 0 18px;
+  gap: 14px;
+  border-color: var(--subtle-border);
+  position: relative;
+  z-index: 3;
+}
+.titlebar .navigation-history {
+  gap: 2px;
+}
+@media (max-height: 895px) and (min-width: 651px) {
+  .titlebar {
+    height: 54px;
+  }
+}
+@media (max-width: 1200px) {
+  .titlebar {
+    gap: 9px;
+    padding-inline: 12px;
+  }
+  .titlebar .global-search {
+    max-width: 300px;
+  }
+}
+@media (max-width: 1050px) {
+  .titlebar .identity {
+    gap: 4px;
+  }
+  .titlebar .file-path {
+    max-width: 35%;
+  }
+  .titlebar .file-picker .binary-select {
+    font-size: 12px;
+    padding-left: 24px;
+  }
+}
+@media (max-width: 900px) {
+  .titlebar .global-search {
+    flex: 0 0 34px;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+  .titlebar .global-search span {
+    display: none;
+  }
+  .titlebar .file-path {
+    max-width: none;
+    flex: 1;
+  }
+}
+@media (max-width: 730px) {
+  .titlebar .identity .brand img {
+    width: 58px;
+  }
+}
+@media (max-width: 650px) {
+  .titlebar {
+    height: 54px;
+    padding: 0 8px;
+    gap: 7px;
+  }
+  .titlebar .navigation-history:has(button:not(:disabled)) {
+    display: flex;
+  }
+  .titlebar .file-picker .binary-select {
+    padding-left: 4px;
+  }
+  .titlebar .identity .brand img {
+    width: 54px;
+  }
+}
+@media (max-width: 380px) {
+  .titlebar .identity .brand {
+    display: none;
+  }
+}
+@media (max-height: 450px) and (min-width: 490px) and (max-width: 650px) {
+  .titlebar {
+    height: 44px;
+  }
+}
+.brand {
+  gap: 4px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  font-weight: 750;
+}
+.brand:hover {
+  background: transparent;
+}
+.brand:hover .owl {
+  animation: owl-notice 650ms ease-in-out;
+}
+@media (max-width: 650px) {
+  .brand {
+    font-size: 16px;
+  }
+}
+.titlebar-divider {
+  width: 1px;
+  height: 23px;
+  background: var(--subtle-border);
+  margin-inline: 4px 0;
+}
+@media (max-width: 1050px) {
+  .titlebar-divider {
+    display: none;
+  }
+}
+.project-switch {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+}
+.project-switch span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.global-search {
+  flex: 1;
+  justify-content: flex-start;
+  min-height: 28px;
+  min-width: 0;
+  overflow: hidden;
+  height: 35px;
+  max-width: 376px;
+  padding: 0 10px;
+  gap: 9px;
+  font-size: 12.5px;
+  border-color: var(--border);
+  background: var(--ink);
+  border-radius: 9px;
+  color: var(--muted);
+  margin-inline: auto;
+}
+.global-search kbd {
+  margin-left: auto;
+}
+.global-search span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.global-search:hover {
+  color: var(--accent-text);
+  background: var(--panel);
+  border-color: var(--line);
+}
+@media (max-width: 650px) {
+  .global-search {
+    width: 30px;
+  }
+}
+@media (max-width: 1050px) {
+  .global-search kbd {
+    display: none;
+  }
+  .global-search span {
+    font-size: 12px;
+  }
+}
+.navigation-history {
+  display: flex;
+}
+.navigation-history .icon-button {
+  color: var(--secondary);
+  min-height: 31px;
+  width: 29px;
+}
+.navigation-history .icon-button:disabled {
+  background: none;
+  border-color: transparent;
+  opacity: 0.43;
+}
+@media (max-width: 650px) {
+  .navigation-history {
+    display: none;
+  }
+}
+@media (max-width: 1200px) {
+  .navigation-history .icon-button {
+    width: 25px;
+  }
+}
+@media (max-width: 650px) {
+  .navigation-history .icon-button {
+    width: 32px;
+    min-height: 34px;
+  }
+}
+.binary-select {
+  border: 0;
+  background: transparent;
+}
+@media (max-width: 650px) {
+  .binary-select {
+    flex: 1;
+  }
+}
+.import-button {
+  min-height: 27px;
+}
+@media (max-width: 650px) {
+  .import-button {
+    gap: 4px;
+  }
+  .export-button {
+    display: none;
+  }
+}
+.identity {
+  gap: 8px;
+  flex-shrink: 0;
+}
+.identity button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+.identity .brand img {
+  width: 80px;
+  display: block;
+}
+.identity .flight-trigger {
+  position: relative;
+  isolation: isolate;
+}
+@media (max-width: 1200px) {
+  .identity .brand img {
+    width: 67px;
+  }
+}
+@media (max-width: 650px) {
+  .identity .flight-trigger .owl {
+    width: 32px !important;
+    height: 32px !important;
+  }
+}
+.flight-trigger::before {
+  content: "";
+  position: absolute;
+  inset: 5% -12%;
+  z-index: -1;
+  background: radial-gradient(#d5103055, transparent 68%);
+  opacity: 0.46;
+  transition: opacity 200ms;
+}
+.flight-trigger:hover::before {
+  opacity: 1;
+}
+.flight-trigger:hover .owl {
+  animation: owl-notice 0.5s var(--ease);
+}
+.file-path {
+  gap: 10px;
+  min-width: 0;
+  max-width: 33%;
+  flex-shrink: 1;
+}
+.file-path .project-switch {
+  color: var(--secondary);
+  font-weight: 500;
+  font-size: 13px;
+  gap: 7px;
+  max-width: 175px;
+  min-width: 0;
+  height: 34px;
+}
+.file-path .project-switch:hover {
+  color: var(--text);
+}
+@media (max-width: 1200px) {
+  .file-path {
+    max-width: 36%;
+    gap: 6px;
+  }
+}
+@media (max-width: 1050px) {
+  .file-path .file-picker {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 900px) {
+  .file-path .project-switch {
+    font-size: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .file-path .file-picker {
+    padding: 0;
+  }
+  .file-path .project-switch {
+    gap: 4px;
+  }
+}
+@media (max-width: 564px) {
+  .file-path:has(.file-picker) {
+    min-width: 48px;
+  }
+}
+.file-picker {
+  gap: 7px;
+  max-width: 250px;
+  min-width: 0;
+  position: relative;
+  padding-left: 14px;
+}
+.file-picker:before {
+  content: "/";
+  position: absolute;
+  left: 0;
+  color: #59667a;
+  font-size: 16px;
+}
+.file-picker svg {
+  position: absolute;
+  pointer-events: none;
+}
+.file-picker svg:first-child {
+  left: 21px;
+  color: var(--accent);
+}
+.file-picker svg:last-child {
+  right: 6px;
+  color: var(--muted);
+}
+.file-picker .binary-select {
+  margin: 0;
+  padding: 4px 23px 4px 29px;
+  cursor: pointer;
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  -webkit-appearance: none;
+}
+.file-picker select:hover {
+  background: #ffffff09;
+}
+.file-picker option {
+  background: var(--panel);
+}
+@media (max-width: 1050px) {
+  .file-picker svg:first-child {
+    left: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .file-picker svg:first-child,
+  .file-picker:before,
+  .file-path:has(.file-picker) .project-switch {
+    display: none;
+  }
+}
+.shell-actions {
+  flex-shrink: 0;
+  gap: 11px;
+}
+.shell-actions .export-button {
+  color: var(--secondary);
+  width: 34px;
+  height: 34px;
+}
+.shell-actions .import-button {
+  height: 35px;
+  border-radius: 8px;
+  padding: 0 15px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+@media (max-width: 1200px) {
+  .shell-actions {
+    gap: 6px;
+  }
+}
+@media (max-width: 1050px) {
+  .shell-actions .import-button {
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 900px) {
+  .shell-actions .import-button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 730px) {
+  .shell-actions .import-button span {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .shell-actions .import-button {
+    width: 34px;
+  }
+}

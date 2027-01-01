@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.venv/
+
+# Builds
+dist/
+*.tsbuildinfo
+apps/desktop/target/
+apps/desktop/gen/
+apps/desktop/resources/
+tests/fixtures/bin/
+
+# Caches and test output
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.vera/
+test-results/
+playwright-report/
+
+# Projects and analysis databases
+vera-data/
+vera-native-data/
+*.i64
+*.idb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+
+# Local files
+.local/
+.env*
+.DS_Store
+*:Zone.Identifier

@@ -1,0 +1,200 @@
+/* Plain elements. A component changes them in its own file. */
+:root {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #394356 transparent;
+}
+::selection {
+  background: #4669a580;
+  color: var(--text-bright);
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--ease),
+    color 140ms,
+    border-color 140ms,
+    box-shadow 140ms,
+    transform 140ms var(--ease);
+}
+button svg {
+  flex-shrink: 0;
+}
+button:hover {
+  background: var(--elevated);
+  border-color: var(--muted);
+}
+button:active {
+  transform: translateY(1px);
+}
+button:disabled {
+  cursor: not-allowed;
+  color: var(--muted);
+  background: var(--panel);
+  border-color: var(--subtle-border);
+  opacity: 0.65;
+}
+
+input,
+select,
+textarea {
+  min-width: 0;
+  min-height: var(--row);
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  transition:
+    border-color 140ms,
+    box-shadow 140ms;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--line);
+}
+textarea {
+  resize: vertical;
+  line-height: 1.65;
+}
+select {
+  padding-right: 24px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+summary:focus-visible {
+  outline-offset: 2px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 580;
+  line-height: 1.3;
+  letter-spacing: -0.65px;
+}
+h2 {
+  font-size: 14px;
+  font-weight: 560;
+}
+h3 {
+  font-weight: 550;
+}
+p {
+  line-height: 1.7;
+}
+a {
+  color: var(--accent);
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+kbd {
+  padding: 2px 5px;
+  border: 1px solid #394354;
+  border-radius: 4px;
+  background: #ffffff05;
+  color: var(--steel);
+  font: 10.5px/1.2 var(--font-mono);
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  font-size: 12px;
+  white-space: nowrap;
+}
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 31px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+}
+td {
+  height: 32px;
+  border-bottom: 1px solid var(--subtle-border);
+}
+tbody tr:hover {
+  background: var(--panel);
+}
+
+/* The switch in the display settings, then the setting of the system. */
+:root[data-motion="off"] *,
+:root[data-motion="off"] ::before,
+:root[data-motion="off"] ::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Movements that more than one screen uses */
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes enter-view {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes enter-hint {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+}

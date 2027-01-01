@@ -1,0 +1,33 @@
+#!/bin/sh
+set -eu
+
+case "$(uname -sm)" in
+  'Linux x86_64') ;;
+  *) echo "VERA requires x86_64 Linux (Intel/AMD)." >&2; exit 1 ;;
+esac
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+lite=false
+result="$root/result"
+case "${1-}" in
+  --help|-h)
+    echo 'Usage: ./VERA [--lite] [--build-only]'
+    echo 'Default: VERA and seven Solver languages.'
+    echo 'Lite: VERA and Python. No other compilers.'
+    echo 'Decompilation needs a licensed IDA Pro 9.5 with idalib (IDADIR).'
+    exit 0 ;;
+  --lite) lite=true; result="$root/result-lite"; shift ;;
+esac
+
+if ! command -v nix-build >/dev/null 2>&1; then
+  echo 'Install Nix with nix-build, then run ./VERA again.' >&2
+  exit 1
+fi
+if [ ! -x "$result/bin/vera" ]; then
+  echo 'Preparing VERA with Nix. The first run downloads dependencies.' >&2
+  nix-build "$root/default.nix" --arg lite "$lite" --out-link "$result"
+fi
+if [ "${1-}" = "--build-only" ]; then
+  printf '%s\n' "$result/bin/vera"
+  exit 0
+fi
+exec "$result/bin/vera" "$@"

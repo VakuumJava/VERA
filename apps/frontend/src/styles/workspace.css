@@ -1,0 +1,253 @@
+.flexlayout__layout {
+  --color-text: var(--text);
+  --color-1: var(--panel);
+  --color-2: var(--elevated);
+  --color-3: var(--border);
+  --color-4: var(--muted);
+  --color-tab-selected: var(--text);
+  --color-tab-unselected: var(--muted);
+  --color-border-background: var(--panel);
+  font-size: 12px;
+}
+.flexlayout__tab_button {
+  white-space: nowrap;
+}
+.flexlayout__tabset_header {
+  background: var(--panel);
+  box-shadow: none;
+}
+.flexlayout__splitter:hover,
+.flexlayout__splitter_drag {
+  background: var(--accent);
+}
+.flexlayout__tab_toolbar_button {
+  min-height: 24px;
+  height: 24px;
+  padding: 2px;
+  width: 24px;
+  transition: background-color 150ms;
+  border-radius: 6px;
+}
+.flexlayout__tab_toolbar_button:hover {
+  background: #ffffff0d;
+}
+.flexlayout__tabset-maximized {
+  background: var(--panel);
+}
+.mobile-workspace {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+@media (max-height: 540px) and (min-width: 490px) {
+  .mobile-workspace:has(.mobile-view-select) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(128px, 25%, 200px);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+.mobile-pane-nav {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.mobile-pane-nav button {
+  flex: 1;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  border-radius: 0;
+  height: 38px;
+  font-size: 12px;
+}
+.mobile-pane-nav [aria-current="page"] {
+  border-bottom-color: var(--accent);
+}
+.mobile-pane-nav button[aria-current="page"] {
+  background: var(--selected);
+  color: var(--accent-text);
+}
+@media (max-width: 360px) {
+  .mobile-pane-nav button {
+    font-size: 11.5px;
+  }
+}
+@media (max-height: 450px) and (min-width: 490px) and (max-width: 650px) {
+  .mobile-pane-nav button {
+    height: 34px;
+  }
+}
+.mobile-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-height: 540px) and (min-width: 490px) {
+  .mobile-content {
+    grid-column: 1 / -1;
+  }
+}
+.mobile-view-select {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--panel);
+  font-size: 12px;
+  min-height: 34px;
+  background-color: var(--panel);
+  color: var(--secondary);
+}
+select.mobile-view-select {
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2398a9c4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+  padding-right: 28px;
+  text-overflow: ellipsis;
+}
+@media (max-height: 540px) and (min-width: 490px) {
+  .mobile-view-select {
+    height: 100%;
+    border-left: 1px solid var(--border);
+  }
+}
+.dock-tab-label {
+  border: 0;
+  background: transparent;
+  min-height: 22px;
+  padding: 0;
+  color: inherit;
+  border-radius: 0;
+}
+.dock-tab-label:hover {
+  background: transparent;
+  color: var(--text);
+}
+.dock-tab-label:is([data-tab-id="explorer"], [data-tab-id="inspector"]) {
+  font-size: 14px;
+  letter-spacing: -0.025em;
+  font-weight: 610;
+  gap: 9px;
+}
+.dock-tab-label[data-tab-id="explorer"] svg {
+  color: var(--accent);
+}
+.dock-tab-label[data-tab-id="inspector"] svg {
+  color: var(--sea);
+}
+.dock-workspace .flexlayout__layout {
+  --color-background: var(--ink);
+  --color-base: var(--ink);
+  --color-tabset-background: var(--paper);
+  --color-tabset-background-selected: var(--paper);
+  --color-splitter: var(--ink);
+  --font-family: var(--font-body);
+}
+.dock-workspace .flexlayout__tabset_container {
+  border: 1px solid var(--subtle-border);
+  border-radius: 11px;
+  background: var(--paper);
+}
+.dock-workspace .flexlayout__tab {
+  background: var(--paper);
+}
+.dock-workspace .flexlayout__tabset_tabbar_outer {
+  height: 43px;
+  background: var(--panel);
+  border: 0;
+  border-bottom: 1px solid var(--subtle-border);
+  padding: 0 6px 0 2px;
+}
+.dock-workspace .flexlayout__tabset_tabbar_inner_tab_container {
+  align-items: center;
+  border-top: 0;
+  height: 100%;
+  gap: 1px;
+}
+.dock-workspace .flexlayout__tabset_tabbar_inner {
+  height: 100%;
+}
+.dock-workspace .flexlayout__tab_button {
+  border: 0;
+  padding: 0 10px;
+  height: 100%;
+  gap: 0;
+  position: relative;
+  font-size: 12.5px;
+  font-weight: 480;
+  color: var(--muted);
+  background: none;
+  border-radius: 0;
+}
+.dock-workspace .flexlayout__tab_button:hover {
+  background: #ffffff05;
+  color: var(--text);
+}
+.dock-workspace .flexlayout__tab_button--selected {
+  color: var(--text);
+  background: linear-gradient(to top, #639aff16, transparent);
+  font-weight: 570;
+}
+.dock-workspace .flexlayout__tab_button--selected:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 5px;
+  right: 5px;
+  height: 2px;
+  pointer-events: none;
+  background: var(--accent);
+  box-shadow: 0 -2px 10px #568fff44;
+  transform-origin: left;
+}
+.dock-workspace
+  .flexlayout__tab_button:has(
+    .dock-tab-label:is([data-tab-id="explorer"], [data-tab-id="inspector"])
+  ) {
+  background: none;
+}
+.dock-workspace
+  .flexlayout__tab_button:has(
+    .dock-tab-label:is([data-tab-id="explorer"], [data-tab-id="inspector"])
+  ):after {
+  display: none;
+}
+.dock-workspace .flexlayout__splitter {
+  border: 0;
+  background: var(--ink);
+}
+.dock-workspace .flexlayout__splitter:hover {
+  background: linear-gradient(
+    90deg,
+    transparent 33%,
+    #7a9fda66 33% 67%,
+    transparent 67%
+  );
+}
+.dock-workspace .flexlayout__splitter_drag {
+  background: var(--accent);
+}
+@media (max-width: 1150px) {
+  .dock-workspace .flexlayout__tab_button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+}
+.workspace-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.workspace-frame > :last-child {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.workspace-frame > .dock-workspace {
+  inset: auto;
+  margin: 4px 10px 10px 9px;
+}
