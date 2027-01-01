@@ -1,0 +1,16 @@
+name: An idea
+description: Something VERA should do, or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task, not only the button. A real example from your work helps the most.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now?
+      description: Another tool, a script or by hand.

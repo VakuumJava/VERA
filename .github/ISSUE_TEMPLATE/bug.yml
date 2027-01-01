@@ -1,0 +1,38 @@
+name: Something is wrong
+description: A crash, a wrong result or a screen that does not behave
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: How to see it
+      description: The steps, and a small program or piece of code if you have one. Please do not attach files you may not share, or live malware.
+  - type: input
+    id: version
+    attributes:
+      label: VERA version
+      placeholder: 0.1.1
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Linux
+        - Windows 11
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: engines
+    attributes:
+      label: Engines
+      description: The versions listed on the Engines page, if the problem is in the code, the graphs or the debugger.

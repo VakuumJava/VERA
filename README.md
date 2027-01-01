@@ -1,71 +1,106 @@
 <p align="center">
-  <img src="apps/frontend/public/logo.webp" alt="VERA" width="520">
+  <img src="docs/media/banner.webp" alt="VERA. See where every value comes from." width="100%">
 </p>
 
 <p align="center">
-  A local reverse engineering workbench that shows where every value comes from.
+  <a href="https://github.com/VakuumJava/VERA/releases/latest"><img src="https://img.shields.io/github/v/release/VakuumJava/VERA?style=flat-square&labelColor=171c25&color=ec2649&label=release" alt="release"></a>
+  <a href="https://github.com/VakuumJava/VERA/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/VakuumJava/VERA/checks.yml?branch=main&style=flat-square&labelColor=171c25&label=checks" alt="checks"></a>
+  <img src="https://img.shields.io/badge/runs%20on-Linux%20%7C%20Windows%2011-303946?style=flat-square&labelColor=171c25" alt="Linux, Windows 11">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-303946?style=flat-square&labelColor=171c25" alt="MIT"></a>
 </p>
 
 <p align="center">
-  <a href="LICENSE">MIT license</a> ·
-  <a href="README.ru.md">Русский</a> ·
-  Made by Vakuum ·
-  Support - @vakuum_code
+  <a href="#download"><b>Download</b></a> ·
+  <a href="#try-it-in-a-minute">Try it in a minute</a> ·
+  <a href="#no-ida-start-here">No IDA?</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="README.ru.md">Русский</a>
 </p>
 
-![The workspace: functions on the left, code in the middle, the selected value on the right](docs/screenshots/workspace.webp)
+VERA opens ELF and PE files, decompiles them with your own copy of IDA Pro and answers the questions you ask while reading: what is in this variable, who passed it, what does this loop do to the buffer, and **which input gives that output**.
 
-VERA opens ELF and PE files, decompiles them with your own copy of IDA Pro and puts the result next to tools that answer the usual questions: what is in this variable, who passed it, what does this loop do to the buffer, and what input gives that output.
+Everything runs on your computer. The analysis never executes the file you import.
 
-Everything runs on your computer. An imported file is never executed by the analysis.
+![VERA finds the input a check expects, solves a return value and turns the call map of gzip](docs/media/demo.webp)
 
-## What it does
+## Click a variable, see the number
+
+The Inspector shows where a value is defined, what it is made of and where it goes. For a parameter it also finds the calls that pass it. Step through them, and the number appears right in the code.
+
+![The parameter a1 of scale is 61 in the second call. The caller is open below the function.](docs/media/values.webp)
+
+## Know the output, get the input
+
+Select the lines that change a byte or a word. REIT builds the inverse, runs your example through the original again and tells you whether it matched. The result is a short Python script you can keep.
+
+```c
+x ^= 0x5a;
+x = rol(x, 3);
+x = (x + 0x17) & 0xff;   // gave 0xef, so x was 0x41
+```
+
+![REIT turns 0xef back into 0x41 and lists the steps it undid](docs/media/reit.webp)
+
+## Change one jump, see what it did to the program
+
+Edit bytes, pick a ready change such as "always jump", or type the instruction yourself. Save a patched copy and compare it with the original, function by function. The file you imported stays as it was.
+
+![After the patch the loop has lost its condition, and the function no longer returns](docs/media/compare.webp)
+
+## Look at the whole file
+
+Control flow with the taken and not taken sides, a call graph, data dependencies and three views in 3D. This is gzip: every column is a piece of the file, its height is entropy, and the mint ones are mostly text.
+
+![Entropy relief of gzip](docs/media/relief.webp)
+
+## And the rest of the desk
 
 | | |
 |---|---|
-| **Read** | Decompiled C with linked variables, original pseudocode, assembly and P-code. Rename, comment, colour and set types without touching the original database. |
-| **Trace a value** | Click a variable to see its definition, operands and uses. For a parameter, step through the calls that pass it. |
-| **Solve** | Calculate a function's result, or find an input that gives the result you want. Export the formula as C99 or a Python and Z3 script. |
-| **Invert** | REIT turns a chain of byte operations into its inverse and checks it on your example. Crypto Lab proves the inverse of a pipeline step by step. |
-| **Patch** | Edit bytes, pick a ready-made change or type an instruction. Save a patched copy or compare it with the original, function by function. |
-| **See the structure** | Control flow, call graph, data dependencies, an entropy relief of the file and a call map in 3D. |
-| **Script** | Write and run Python, C, C++, Rust, JavaScript, Java or Lua in a sandbox next to the listing. |
+| **Read** | Linked C, original pseudocode, assembly and P-code side by side. Names, comments, colours and types never touch the IDA database. |
+| **Clean up** | Find conditions that are always true or always false, drop the blocks they hide and simplify mixed arithmetic. Every such step is proved first. |
+| **Crypto Lab** | Build a chain of byte operations and get its inverse, with every step checked. |
+| **Assembly pad** | Paste Intel, AT&T or ARM64 arithmetic and get readable C with the value after every line. |
+| **Solver** | Write and run Python, C, C++, Rust, JavaScript, Java or Lua next to the listing, inside a sandbox. |
 | **Debug** | Start or attach with GDB, only after you allow it. |
 
-<table>
-  <tr>
-    <td><img src="docs/screenshots/control-flow.webp" alt="Control flow graph with a loop and two branches"></td>
-    <td><img src="docs/screenshots/call-sites.webp" alt="The value passed by one call, with the caller below"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/patch-assembly.webp" alt="A changed instruction next to the original"></td>
-    <td><img src="docs/screenshots/reit.webp" alt="Inverse steps for a selected fragment"></td>
-  </tr>
-</table>
+When VERA cannot know something, it says so. It does not show a guess as a fact.
 
-## What you need
+## No IDA? Start here
 
-- **Linux x86-64.** This is the system VERA is developed and tested on.
-- **Windows 11 x64** works too, with two limits: Solver opens and saves code but cannot run it, and decompilation with IDA has not been tested there yet. There is also a recipe for [NixOS](packaging/nixos/README.md), which has not been run since the move to IDA Pro.
-- **IDA Pro 9.5 with Hex-Rays and idalib** for decompiled code, assembly and graphs. VERA does not include IDA. Point `IDA_INSTALL_DIR` at your licensed copy.
-- Optional: GDB for the debugger, [Detect It Easy](https://github.com/horsicq/DIE-engine) for packer signatures, Bubblewrap and the compilers you want to use in Solver.
+You can do a lot before you own a licence:
 
-Without IDA you still get headers, strings, the byte view and byte search, the assembly pad, REIT, Crypto Lab and Solver.
+- headers, strings, the byte view and byte search for any ELF or PE file
+- the assembly pad, with no file at all
+- REIT, Crypto Lab and Solver for the code you paste
+
+Decompiled code, listings of a whole program and graphs need IDA Pro 9.5 with Hex-Rays and idalib.
 
 ## Download
 
-The [latest release](https://github.com/VakuumJava/VERA/releases/latest) has builds for Linux and Windows.
+| System | File | How to start |
+|---|---|---|
+| **Windows 11 x64** | [VERA-Windows-x64.zip](https://github.com/VakuumJava/VERA/releases/latest/download/VERA-Windows-x64.zip) | Unpack and run `VERA.exe`. No installer. |
+| **Debian, Ubuntu x86-64** | [VERA_0.1.1_amd64.deb](https://github.com/VakuumJava/VERA/releases/download/v0.1.1/VERA_0.1.1_amd64.deb) | `sudo apt install ./VERA_0.1.1_amd64.deb`, then `vera-desktop` |
 
-Windows 11 x64: unpack `VERA-Windows-x64.zip` and run `VERA.exe`. There is no installer. The build is not signed, so SmartScreen may ask you to confirm the first start.
+If VERA does not find IDA by itself, set `IDA_INSTALL_DIR` to its folder before the start.
 
-Debian and Ubuntu, x86-64:
+The Windows build is not signed, so SmartScreen may ask you to confirm the first start. [SHA256SUMS](https://github.com/VakuumJava/VERA/releases/latest/download/SHA256SUMS) lets you check what you downloaded.
+
+## Try it in a minute
+
+The assembly pad and REIT need nothing but VERA. Open **Solver**, switch to **REIT** and type `0xef` as the known output: you get the example from above.
+
+With IDA, take the sample programs from the repository:
 
 ```sh
-sudo apt install ./VERA_0.1.1_amd64.deb
-IDA_INSTALL_DIR=/path/to/ida-pro-9.5 vera-desktop
+npm run fixtures   # builds them in tests/fixtures/bin, needs GCC
 ```
 
-## Build and run
+1. Import `byte-map`, press **Open main**, then **Map bytes**. VERA shows the argument the program accepts.
+2. Import `transform-O0`, open `transform_byte`, press **Return value** and **Solve**. Ask which `x` gives `0x23`.
+
+## Build it yourself
 
 You need Node.js 22.12 or newer, [uv](https://docs.astral.sh/uv/), Rust and the [Tauri system packages](https://v2.tauri.app/start/prerequisites/).
 
@@ -74,29 +109,21 @@ git clone https://github.com/VakuumJava/VERA.git
 cd VERA
 npm ci
 uv sync --python 3.13
-npm run desktop:build
+npm run dev             # the interface at http://127.0.0.1:5173
+npm run desktop:build   # the desktop program and a .deb
 ```
 
-The program appears at `apps/desktop/target/release/vera-desktop`, and an installable package at `apps/desktop/target/release/bundle/deb`.
-
-To try the interface without building the desktop app:
-
-```sh
-npm run dev        # http://127.0.0.1:5173
-npm run fixtures   # sample programs in tests/fixtures/bin
-```
-
-Import `tests/fixtures/bin/transform-O0`, open `transform_byte` and click `x`.
+The program appears at `apps/desktop/target/release/vera-desktop`, the package in `bundle/deb` next to it. The Windows build has [its own page](packaging/windows/BUILD.md).
 
 ## Good to know
 
+- **Linux x86-64** is where VERA is developed and tested. **Windows 11** works with two limits: Solver opens and saves code but cannot run it, and decompilation with IDA has not been tested there yet. The [NixOS](packaging/nixos/README.md) recipe has not been run since the move to IDA Pro.
+- Optional helpers: GDB for the debugger, [Detect It Easy](https://github.com/horsicq/DIE-engine) for packer signatures, Bubblewrap and the compilers you want to use in Solver.
 - Projects are stored in `~/VERA`, or in the folder named by `VERA_DATA_DIR`.
-- Patches, names and types belong to a project. The imported file and IDA's own database stay as they were.
-- VERA separates what it proved from what it guesses. A result that needs more than the analysis can see says so instead of showing a number.
-- The optional assistant is off until you connect it to a server of your choice. It sends the one function you ask about, and only after you agree.
+- The assistant is off until you connect it to a server of your choice. It sends the one function you ask about, and only after you agree.
 - The sandbox in Solver limits your own scripts. It is not a place to run malware.
 
-The current limits are listed in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
+All current limits are listed in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
 ## Documentation
 
@@ -107,7 +134,9 @@ The current limits are listed in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATU
 
 ## Contributing
 
-Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the checks. Please report security problems [privately](SECURITY.md).
+Found something wrong, or miss something in your daily work? [Open an issue](https://github.com/VakuumJava/VERA/issues/new/choose). Pull requests are welcome too, and [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the checks. Please report security problems [privately](SECURITY.md).
+
+If VERA is useful to you, a star helps other people find it.
 
 ## License
 

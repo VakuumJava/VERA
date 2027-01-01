@@ -2,7 +2,7 @@
 
 VERA reads files that may be hostile, so mistakes in this area matter.
 
-Please report a problem privately to Vakuum (@vakuum_code) and give us time to fix it before you publish details. Describe how to reproduce it and which version you used. Do not send live malware without asking first.
+Please report a problem privately: use [Report a vulnerability](https://github.com/VakuumJava/VERA/security/advisories/new) or write to Vakuum (@vakuum_code). Give us time to fix it before you publish details. Describe how to reproduce it and which version you used. Do not send live malware without asking first.
 
 ## What VERA protects
 
