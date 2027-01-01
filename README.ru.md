@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VakuumJava/VERA/releases/latest"><img src="https://img.shields.io/github/v/release/VakuumJava/VERA?style=flat-square&labelColor=171c25&color=ec2649&label=релиз" alt="релиз"></a>
-  <a href="https://github.com/VakuumJava/VERA/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/VakuumJava/VERA/checks.yml?branch=main&style=flat-square&labelColor=171c25&label=проверки" alt="проверки"></a>
-  <img src="https://img.shields.io/badge/система-Linux%20%7C%20Windows%2011-303946?style=flat-square&labelColor=171c25" alt="Linux, Windows 11">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/лицензия-MIT-303946?style=flat-square&labelColor=171c25" alt="MIT"></a>
+  <a href="https://github.com/VakuumJava/VERA/releases/latest"><img src="https://img.shields.io/github/v/release/VakuumJava/VERA?style=flat-square&labelColor=171c25&color=ec2649&label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7" alt="релиз"></a>
+  <a href="https://github.com/VakuumJava/VERA/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/VakuumJava/VERA/checks.yml?branch=main&style=flat-square&labelColor=171c25&label=%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8" alt="проверки"></a>
+  <img src="https://img.shields.io/badge/%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0-Linux%20%7C%20Windows%2011-303946?style=flat-square&labelColor=171c25" alt="Linux, Windows 11">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-303946?style=flat-square&labelColor=171c25" alt="MIT"></a>
 </p>
 
 <p align="center">
@@ -55,7 +55,7 @@ x = (x + 0x17) & 0xff;   // получилось 0xef, значит x был 0x4
 
 ## Что ещё есть под рукой
 
-| | |
+| Инструмент | Что делает |
 |---|---|
 | **Чтение** | Связанный C, исходный псевдокод, ассемблер и P-код рядом. Имена, комментарии, цвета и типы не меняют базу IDA. |
 | **Очистка** | Находит условия, которые всегда истинны или всегда ложны, убирает спрятанные за ними блоки и упрощает запутанную арифметику. Каждый такой шаг сначала доказывается. |

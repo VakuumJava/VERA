@@ -55,7 +55,7 @@ Control flow with the taken and not taken sides, a call graph, data dependencies
 
 ## And the rest of the desk
 
-| | |
+| Tool | What it does |
 |---|---|
 | **Read** | Linked C, original pseudocode, assembly and P-code side by side. Names, comments, colours and types never touch the IDA database. |
 | **Clean up** | Find conditions that are always true or always false, drop the blocks they hide and simplify mixed arithmetic. Every such step is proved first. |
@@ -68,7 +68,7 @@ When VERA cannot know something, it says so. It does not show a guess as a fact.
 
 ## No IDA? Start here
 
-You can do a lot before you own a licence:
+A lot works without it:
 
 - headers, strings, the byte view and byte search for any ELF or PE file
 - the assembly pad, with no file at all
