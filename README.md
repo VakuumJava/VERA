@@ -45,7 +45,8 @@ Everything runs on your computer. An imported file is never executed by the anal
 
 ## What you need
 
-- **Linux x86-64.** This is the system VERA is developed and tested on. There are build recipes for [Windows](packaging/windows/BUILD.md) and [NixOS](packaging/nixos/README.md), but they have not been run since the move to IDA Pro.
+- **Linux x86-64.** This is the system VERA is developed and tested on.
+- **Windows 11 x64** works too, with two limits: Solver opens and saves code but cannot run it, and decompilation with IDA has not been tested there yet. There is also a recipe for [NixOS](packaging/nixos/README.md), which has not been run since the move to IDA Pro.
 - **IDA Pro 9.5 with Hex-Rays and idalib** for decompiled code, assembly and graphs. VERA does not include IDA. Point `IDA_INSTALL_DIR` at your licensed copy.
 - Optional: GDB for the debugger, [Detect It Easy](https://github.com/horsicq/DIE-engine) for packer signatures, Bubblewrap and the compilers you want to use in Solver.
 
@@ -53,7 +54,11 @@ Without IDA you still get headers, strings, the byte view and byte search, the a
 
 ## Download
 
-The [latest release](https://github.com/VakuumJava/VERA/releases/latest) has a package for Debian and Ubuntu, x86-64:
+The [latest release](https://github.com/VakuumJava/VERA/releases/latest) has builds for Linux and Windows.
+
+Windows 11 x64: unpack `VERA-Windows-x64.zip` and run `VERA.exe`. There is no installer. The build is not signed, so SmartScreen may ask you to confirm the first start.
+
+Debian and Ubuntu, x86-64:
 
 ```sh
 sudo apt install ./VERA_0.1.0_amd64.deb

@@ -102,7 +102,42 @@ def check_solver():
     )
 
 
-with tempfile.TemporaryDirectory(prefix="vera-packaged-") as temporary, ExitStack() as resources:
+def import_fixture(project):
+    boundary = secrets.token_hex(16)
+    head = (
+        f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="fixture.elf"\r\n'
+        "Content-Type: application/octet-stream\r\n\r\n"
+    )
+    return request(
+        f"/projects/{project['id']}/binaries",
+        raw=head.encode() + fixture.read_bytes() + f"\r\n--{boundary}--\r\n".encode(),
+        content_type=f"multipart/form-data; boundary={boundary}",
+    )["binary"]
+
+
+def check_without_ida():
+    """Everything that reads the file itself works without the decompiler."""
+    prefix = f"/binaries/{import_fixture(request('/projects', {'name': 'Без IDA'}))['id']}"
+    for _ in range(300):
+        state = request(prefix)
+        if state["metadata"]:
+            break
+        time.sleep(0.2)
+    metadata, original = state["metadata"], fixture.read_bytes()
+    assert metadata and metadata["format"] == "ELF", state
+    assert any(f["name"] == "main" for f in metadata["functions"]) and metadata["strings"]
+    assert request(prefix + "/hex?offset=0&length=4")["bytes"] == "7f454c46"
+    hits = request(prefix + "/search", {"kind": "bytes", "query": "7f 45 4c 46"})
+    assert hits["items"][0]["offset"] == "0x0"
+    changed = request(prefix + "/patches", {"edits": [{"offset": "0x10", "bytes": "aabb"}]})
+    assert changed["items"][0]["original"] == original[16:18].hex()
+    main = next(f["address"] for f in metadata["functions"] if f["name"] == "main")
+    typed = request(prefix + "/code", {"address": main, "text": "xor eax, eax; ret"})
+    assert typed["bytes"].replace(" ", "").startswith("31c0c3"), typed
+    print("Import, strings, bytes, search, patches and the assembler passed without IDA.")
+
+
+with tempfile.TemporaryDirectory(prefix="vera-проверка-") as temporary, ExitStack() as resources:
     env = {**os.environ, "VERA_TOKEN": token, "VERA_PORT": str(port), "VERA_DATA_DIR": temporary}
     env.pop("PYTHONPATH", None)
     if os.name == "nt":
@@ -144,6 +179,7 @@ with tempfile.TemporaryDirectory(prefix="vera-packaged-") as temporary, ExitStac
             if args.solver_only:
                 raise SystemExit(0)
             if os.name == "nt" and not (env.get("IDA_INSTALL_DIR") or env.get("IDADIR")):
+                check_without_ida()
                 print(
                     "IDA Pro is not bundled. Set IDA_INSTALL_DIR to a licensed IDA Pro 9.5 "
                     "with idalib to verify decompilation."
@@ -165,17 +201,7 @@ with tempfile.TemporaryDirectory(prefix="vera-packaged-") as temporary, ExitStac
             assert example["inputs"] == {"input:edi": "0x41"}
             assert example["trace"][-1]["address"] == "0x1257"
             project = request("/projects", {"name": "Packaged runtime verification"})
-            boundary = secrets.token_hex(16)
-            raw = (
-                f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="fixture.elf"\r\nContent-Type: application/octet-stream\r\n\r\n'.encode()
-                + fixture.read_bytes()
-                + f"\r\n--{boundary}--\r\n".encode()
-            )
-            binary = request(
-                f"/projects/{project['id']}/binaries",
-                raw=raw,
-                content_type=f"multipart/form-data; boundary={boundary}",
-            )["binary"]
+            binary = import_fixture(project)
             prefix = f"/binaries/{binary['id']}"
             for _ in range(240):
                 state = request(prefix)

@@ -34,7 +34,8 @@ VERA открывает файлы ELF и PE, декомпилирует их в
 
 ## Что нужно
 
-- **Linux x86-64.** На нём VERA разрабатывается и проверяется. Есть рецепты сборки для [Windows](packaging/windows/BUILD.md) и [NixOS](packaging/nixos/README.md), но после перехода на IDA Pro их ещё не запускали.
+- **Linux x86-64.** На нём VERA разрабатывается и проверяется.
+- **Windows 11 x64** тоже подходит, но с двумя ограничениями: Solver открывает и сохраняет код, но не запускает его, а декомпиляцию с IDA там ещё не проверяли. Есть и рецепт для [NixOS](packaging/nixos/README.md), после перехода на IDA Pro его не запускали.
 - **IDA Pro 9.5 с Hex-Rays и idalib** для декомпиляции, ассемблера и графов. IDA в VERA не входит. Укажите путь к своей лицензионной копии в `IDA_INSTALL_DIR`.
 - По желанию: GDB для отладчика, [Detect It Easy](https://github.com/horsicq/DIE-engine) для сигнатур упаковщиков, Bubblewrap и компиляторы для Solver.
 
@@ -42,7 +43,11 @@ VERA открывает файлы ELF и PE, декомпилирует их в
 
 ## Скачать
 
-В [последнем релизе](https://github.com/VakuumJava/VERA/releases/latest) лежит пакет для Debian и Ubuntu, x86-64:
+В [последнем релизе](https://github.com/VakuumJava/VERA/releases/latest) есть сборки для Linux и Windows.
+
+Windows 11 x64: распакуйте `VERA-Windows-x64.zip` и запустите `VERA.exe`. Установщика нет. Сборка не подписана, поэтому при первом запуске SmartScreen может попросить подтверждение.
+
+Debian и Ubuntu, x86-64:
 
 ```sh
 sudo apt install ./VERA_0.1.0_amd64.deb

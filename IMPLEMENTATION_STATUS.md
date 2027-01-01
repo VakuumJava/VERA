@@ -62,7 +62,7 @@ Updated 2027-01-01. "Tested" means there is an automated test or a recorded chec
 | Platform | State |
 |---|---|
 | Linux x86-64 | Main platform. The window was checked with WebKitGTK on Ubuntu 22.04 under WSL2 |
-| Windows 11 x64 | An earlier version ran. Not built or tested since the move to IDA Pro |
+| Windows 11 x64 | The portable archive was checked on a real Windows 11: window, import, bytes, search, patches, assembler, REIT and clean shutdown. Decompilation with IDA and the debugger are not tested there. Solver cannot run code |
 | NixOS x86-64 | An earlier version ran. Not built or tested since the move to IDA Pro |
 | macOS, Windows on ARM | Never tested |
 
@@ -70,10 +70,12 @@ Updated 2027-01-01. "Tested" means there is an automated test or a recorded chec
 
 | Check | Result |
 |---|---|
-| Backend tests | 473 passed, 26 of them with real IDA, GDB, Unicorn and angr |
+| Backend tests | 474 passed, 26 of them with real IDA, GDB, Unicorn and angr |
 | Interface tests | 121 passed |
 | Browser scenarios in Chromium | 51 passed |
 | Desktop tests in Rust | 4 passed |
+| Backend tests on Windows with the packaged Python | 425 passed, 23 skipped: they need the Solver sandbox, Nix, IDA, GCC or Rust |
+| Windows archive | Built, 84 MB. Service check passed on two samples from a folder with a space and Cyrillic letters |
 | Linux package | Built, 119 MB |
 | Service inside the package | Import, listing, values, solver, patches and shutdown passed on two samples |
 | Desktop window | Opened on a virtual display, both from the package build and with `npm start` from a clean copy |
@@ -92,6 +94,7 @@ One run on a shared development machine, so treat the numbers as an order of mag
 
 ## Fixed on the way
 
+- Windows: a file could not be imported if the path to the VERA data had Cyrillic letters, for example in the user name.
 - PE files: HEX and patches opened by address used a wrong image base.
 - Long functions: definitions stopped after 16 passes, so late values had no source.
 - A write through a pointer counted as a write to the parameter itself.
@@ -106,4 +109,5 @@ One run on a shared development machine, so treat the numbers as an order of mag
 - Types for global variables
 - C for deobfuscated functions
 - String decryption
-- Builds for Windows, NixOS and macOS with IDA Pro
+- Decompilation with IDA Pro checked on Windows
+- Builds for NixOS and macOS with IDA Pro

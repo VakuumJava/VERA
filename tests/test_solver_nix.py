@@ -1,10 +1,13 @@
 """Verify selection of immutable per-stage dependencies without needing a Nix host."""
 
+import os
 from pathlib import Path
 
 import pytest
 
 from vera.solver import sandbox as box
+
+pytestmark = pytest.mark.skipif(os.name == "nt", reason="Nix runs on Linux only")
 
 LIBS = "/nix/store/" + "a" * 32 + "-gcc-15.3.0-lib"
 CC = "/nix/store/" + "b" * 32 + "-gcc-wrapper-15.3.0"

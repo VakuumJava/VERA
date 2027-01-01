@@ -9,6 +9,22 @@ os.environ["VERA_DATA_DIR"] = tempfile.mkdtemp(prefix="vera-test-")
 os.environ["VERA_TOKEN"] = "test-session-token-not-for-production"
 
 
+def compile_sample(path, *arguments, **options):
+    """Compile a sample, or take it from fixtures/bin on a system without GCC."""
+    ready = Path(__file__).parent / "fixtures/bin" / path.name
+    if shutil.which("gcc"):
+        subprocess.run(["gcc", *arguments, "-o", str(path)], check=True, **options)
+    elif ready.is_file():
+        shutil.copyfile(ready, path)
+    else:
+        pytest.skip(f"GCC unavailable and {ready.name} was not built elsewhere")
+
+
+@pytest.fixture
+def sample():
+    return compile_sample
+
+
 @pytest.fixture(scope="session")
 def fixtures(tmp_path_factory):
     root = tmp_path_factory.mktemp("binaries")
@@ -16,14 +32,14 @@ def fixtures(tmp_path_factory):
     result = {}
     for optimization in (0, 2):
         path = root / f"transform-O{optimization}"
-        subprocess.run(
-            ["gcc", f"-O{optimization}", "-g", "-fno-inline", "-o", str(path), str(source)], check=True
-        )
+        compile_sample(path, f"-O{optimization}", "-g", "-fno-inline", str(source))
         result[f"O{optimization}"] = path
+    path = root / "transform.exe"
     if compiler := shutil.which("x86_64-w64-mingw32-gcc"):
-        path = root / "transform.exe"
         subprocess.run([compiler, "-O1", "-o", str(path), str(source)], check=True)
         result["PE"] = path
+    elif (ready := source.parent / "bin" / path.name).is_file():
+        result["PE"] = ready
     return result
 
 
@@ -31,7 +47,7 @@ def fixtures(tmp_path_factory):
 def obfuscated(tmp_path_factory):
     source = Path(__file__).parent / "fixtures/obfuscated.c"
     path = tmp_path_factory.mktemp("obfuscated") / "obfuscated-O0"
-    subprocess.run(["gcc", "-O0", "-g", "-fno-inline", "-o", str(path), str(source)], check=True)
+    compile_sample(path, "-O0", "-g", "-fno-inline", str(source))
     return path
 
 

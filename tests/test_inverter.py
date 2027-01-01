@@ -84,6 +84,8 @@ def test_generated_inverse_executes_in_independent_runtime(tmp_path, language):
         exec(code, scope)  # Only deterministic code emitted for this local test fixture.
         assert scope["vera_inverse"](encoded) == original
     elif language == "c":
+        if not shutil.which("gcc"):
+            pytest.skip("GCC unavailable")
         source = tmp_path / "inverse.c"
         source.write_text(
             code

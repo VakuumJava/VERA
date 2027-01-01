@@ -233,13 +233,9 @@ def test_changed_artifact_is_rejected_before_lookup(tmp_path):
     assert plan["permutation"] == {"order": [0]}
 
 
-def test_uninitialized_elf_object_never_becomes_known_zeroes(tmp_path):
+def test_uninitialized_elf_object_never_becomes_known_zeroes(tmp_path, sample):
     exe = tmp_path / "empty"
-    subprocess.run(
-        ["gcc", "-x", "c", "-o", str(exe), "-"],
-        input=b"unsigned char palette[2]; int main(void) {return 0;}",
-        check=True,
-    )
+    sample(exe, "-x", "c", "-", input=b"unsigned char palette[2]; int main(void) {return 0;}")
     exe.chmod(0o600)
     meta = {
         "path": str(exe),
@@ -253,10 +249,10 @@ def test_uninitialized_elf_object_never_becomes_known_zeroes(tmp_path):
     assert not plan["verified"] and plan["target"] is None
 
 
-def test_lookup_elf_from_existing_project_and_manual_override(tmp_path):
+def test_lookup_elf_from_existing_project_and_manual_override(tmp_path, sample):
     exe = tmp_path / "colors"
     source = Path(__file__).parent / "fixtures/byte_map.c"
-    subprocess.run(["gcc", "-O0", "-fPIE", "-pie", str(source), "-o", str(exe)], check=True)
+    sample(exe, "-O0", "-fPIE", "-pie", str(source))
     exe.chmod(0o600)
     blob = exe.read_bytes()
     project = store.create_project("Array mapping")

@@ -44,8 +44,9 @@ def inspect_binary(path: str):
     # project's cached metadata must not load LIEF in the API process.
     import lief
 
+    # LIEF cannot open a path with Cyrillic or other non-Latin letters on Windows, so it gets bytes.
     data = Path(path).read_bytes()
-    binary = lief.parse(path)
+    binary = lief.parse(data)
     if binary is None:
         raise ValueError("Unsupported or malformed executable. Choose a PE, ELF or Mach-O file.")
     fmt = str(binary.format).split(".")[-1]

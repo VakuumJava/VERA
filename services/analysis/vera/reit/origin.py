@@ -99,9 +99,10 @@ def _named_location(meta, name, count):
     """Explicit lookup for pasted text. Never guess an object from a nearby string."""
     import lief
 
-    if not lief.is_elf(meta["path"]):
+    data = Path(meta["path"]).read_bytes()
+    if not data.startswith(b"\x7fELF"):
         raise ValueError("Name lookup requires an ELF object symbol. Use RAW or enter bytes.")
-    binary = lief.ELF.parse(meta["path"])
+    binary = lief.parse(data)
     if binary is None:
         raise ValueError("Could not read the ELF symbol table.")
     symbols = {

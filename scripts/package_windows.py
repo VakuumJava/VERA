@@ -74,8 +74,8 @@ def runtime_files(packages: Path):
         with record.open(encoding="utf-8", newline="") as stream:
             for row in csv.reader(stream):
                 name = PurePosixPath(row[0].replace(chr(92), "/"))
-                # Windows console launchers live outside site-packages.
-                if name.is_absolute() or ".." in name.parts or ":" in str(name):
+                # Console launchers are not used and contain paths of the build machine.
+                if name.is_absolute() or ".." in name.parts or ":" in str(name) or name.parts[0] == "bin":
                     continue
                 if (
                     "__pycache__" in name.parts

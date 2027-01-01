@@ -40,6 +40,14 @@ def test_real_pe_metadata(fixtures):
     assert result["protections"]["ASLR compatible"] is True
 
 
+def test_a_folder_with_cyrillic_letters_is_fine(fixtures, tmp_path):
+    for sample in fixtures.values():
+        copy = tmp_path / "Мои файлы" / sample.name
+        copy.parent.mkdir(exist_ok=True)
+        copy.write_bytes(sample.read_bytes())
+        assert inspect_binary(str(copy))["sections"] == inspect_binary(str(sample))["sections"]
+
+
 def test_artifact_names_and_cache_are_safe(tmp_path):
     store = Store(tmp_path)
     project = store.create_project("Research")
